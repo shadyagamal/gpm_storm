@@ -2,82 +2,84 @@
 
 ## Overview
 
-This repository contains the code, data-processing workflows, and analysis associated with my thesis on the **global classification of precipitation systems using satellite observations and unsupervised machine learning**.
+This repository contains the code and analysis developed for my thesis on the global classification of precipitation systems using satellite observations and unsupervised machine learning.
 
-The study uses observations from the Global Precipitation Measurement (GPM) mission, specifically the Dual-frequency Precipitation Radar (DPR) onboard the GPM Core Observatory, to investigate the global diversity of storm structures.
+The study investigates the global diversity of storm structures using observations from the Global Precipitation Measurement (GPM) mission, with a particular focus on the Dual-frequency Precipitation Radar (DPR) onboard the GPM Core Observatory.
 
-A custom database of storm features was constructed from GPM-DPR measurements. Self-Organising Maps (SOMs) were then applied as an unsupervised learning technique to identify recurrent storm morphologies based on physically meaningful descriptors.
+A custom database of storm features was constructed from GPM-DPR measurements. Self-Organising Maps (SOMs) were then trained using physically meaningful descriptors to identify recurrent storm morphologies.
 
-The resulting classifications reveal gradients in storm structure, ranging from compact and intense convective cores to large, stratiform-dominated systems. The identified clusters show correspondence with established convective system categories described by Houze:
+The resulting clusters reveal distinct gradients in storm structure, ranging from compact and intense convective cores to large, stratiform-dominated systems. Their characteristics are compared with the established convective system classification framework proposed by Houze, including:
 
-- **Deep Convective Cores (DCC)**
-- **Wide Convective Cores (WCC)**
-- **Broad Stratiform Regions (BSR)**
+- Deep Convective Cores (DCC)
+- Wide Convective Cores (WCC)
+- Broad Stratiform Regions (BSR)
 
-The spatial and temporal distributions of the identified storm types are further investigated across seasons and Köppen–Geiger climate zones.
+Finally, the spatial and seasonal distributions of the identified storm types are investigated across different Köppen–Geiger climate zones.
 
 ## Repository Structure
-
-### Directory descriptions
+### Main directories
 
 | Directory | Description |
 |---|---|
-| `CFAD/` | Contoured Frequency by Altitude Diagrams (CFADs) used to investigate the vertical structure of precipitation systems. |
-| `Houze/` | Analysis related to the classification of convective systems following Houze's framework (DCC, WCC, BSR). |
+| `CFAD/` | Analysis of vertical precipitation structure using Contoured Frequency by Altitude Diagrams. |
+| `Houze/` | Comparison of SOM classifications with the convective system categories defined by Houze. |
 | `Koeppen/` | Analysis of storm distributions across Köppen–Geiger climate zones. |
-| `SOM/` | Self-Organising Map implementation, training, and related analyses. |
-| `SOM_Pmean_gt_1_with_random_init/` | SOM experiments using a precipitation mean threshold and random initialisation. |
-| `analysis/` | Analysis of the resulting storm classifications and their distributions. |
+| `SOM/` | Self-Organising Map experiments and related analysis. |
+| `SOM_Pmean_gt_1_with_random_init/` | SOM experiments using a mean precipitation threshold and random initialisation. |
+| `analysis/` | Analysis and interpretation of the resulting storm classifications. |
 | `df_with_bmus/` | DataFrames containing storm features and their associated Best Matching Units (BMUs). |
-| `figs/` | Figures generated throughout the analysis. |
-| `gpm_storm/` | Processing and analysis of GPM-derived storm data. |
-| `old/` | Previous versions of scripts and archived analyses. |
-| `scripts/` | General scripts used for data processing and analysis. |
-| `trained_soms/` | Saved trained Self-Organising Map models. |
+| `figs/` | Figures generated throughout the research. |
+| `gpm_storm/` | GPM-derived storm data and related processing. |
+| `old/` | Previous or deprecated versions of scripts and analyses. |
+| `scripts/` | Scripts used for data processing and analysis. |
+| `trained_soms/` | Saved trained SOM models. |
 
 ## Methodology
 
-The main workflow of the study consists of the following steps:
+The research workflow can be divided into the following main steps:
 
-1. **GPM-DPR data processing:** Extraction and processing of storm observations from GPM-DPR measurements.
-2. **Storm feature database:** Construction of a database containing physically meaningful descriptors of individual storm structures.
-3. **SOM training:** Application of Self-Organising Maps to identify recurrent patterns in the storm feature space.
-4. **Storm classification:** Identification and interpretation of the resulting SOM clusters.
-5. **Comparison with Houze classification:** Investigation of the correspondence between SOM-derived clusters and established convective system categories.
-6. **Climatological analysis:** Examination of the spatial and seasonal distribution of storm types across Köppen–Geiger climate zones.
-7. **Visualisation:** Generation of figures and diagnostics to interpret the resulting storm classifications.
+1. **GPM-DPR observations:** Acquisition and processing of satellite precipitation radar measurements.
+2. **Storm feature extraction:** Construction of a database containing physically meaningful storm descriptors.
+3. **Unsupervised classification:** Training of Self-Organising Maps to identify recurring storm morphologies.
+4. **Cluster interpretation:** Characterisation of the resulting SOM clusters and their physical properties.
+5. **Comparison with established classifications:** Investigation of the relationship between SOM clusters and the DCC, WCC and BSR categories proposed by Houze.
+6. **Climatological analysis:** Investigation of seasonal and geographical variations across Köppen–Geiger climate zones.
+7. **Visualisation:** Generation of figures and diagnostics to interpret the identified storm structures.
+
+## Background and Acknowledgements
+
+This thesis builds upon existing work and software developed by Gionata Ghiggi, particularly the [GPM-API repository](https://github.com/ghiggi/gpm_api).
+
+GPM-API provides Python tools for downloading, reading, processing and visualising data from the Global Precipitation Measurement mission. It served as an important foundation for working with GPM observations throughout this research.
+
+The present repository contains the thesis-specific processing, analyses, SOM experiments and results developed on top of this existing framework.
+
+I gratefully acknowledge Gionata for developing the GPM-API and the scientific work that made this research possible.
 
 ## Data
 
-The analysis is based on observations from the **Global Precipitation Measurement (GPM) mission**, focusing on the Dual-frequency Precipitation Radar (DPR) onboard the GPM Core Observatory.
+The study uses observations from the NASA/JAXA Global Precipitation Measurement (GPM) mission, focusing on the Dual-frequency Precipitation Radar (DPR).
 
-The GPM-DPR provides vertical precipitation reflectivity profiles, enabling the investigation of the vertical and horizontal structure of precipitation systems.
+Access to the satellite observations is available through the [NASA GPM data portal](https://gpm.nasa.gov/data).
 
-The storm feature database used in this study was constructed from these satellite observations.
+The processed storm database and intermediate datasets used in this study are organised within the repository, where available.
 
-Please note that the original GPM data are not necessarily included in this repository. Refer to the official [NASA GPM data portal](https://gpm.nasa.gov/data) for access to the satellite observations.
+## Software and Dependencies
+
+The analysis was developed in Python and relies on scientific computing and data analysis libraries.
+
+The project also builds upon [GPM-API](https://github.com/ghiggi/gpm_api), which provides the interface used to work with GPM satellite products.
 
 
-## Reproducibility
+## Citation and References
 
-The repository contains the scripts, intermediate datasets, trained SOM models, and figures used throughout the thesis.
+Relevant scientific references and software dependencies should be acknowledged when using or extending this repository.
 
-For reproducibility, the general workflow is:
+In particular:
 
-1. Prepare the required GPM-DPR input data.
-2. Run the storm feature extraction and database construction scripts.
-3. Load or train the Self-Organising Maps.
-4. Assign storm observations to their corresponding Best Matching Units (BMUs).
-5. Perform the classification, climatological analysis, and visualisation.
+- GPM-API: https://github.com/ghiggi/gpm_api
+- GPM mission: https://gpm.nasa.gov/
+- GPM-API documentation: https://gpm-api.readthedocs.io/en/latest/
 
-The exact execution order and configuration depend on the individual scripts.
+For the scientific classification framework, refer to the relevant publications by Houze.
 
-## Scientific Context
-
-This work builds on established research into the structure and organisation of precipitation systems, particularly the classification framework developed by Houze.
-
-By combining satellite-based precipitation observations with unsupervised machine learning, the study aims to provide a complementary perspective on the global diversity of storm structures.
-
-## Acknowledgements
-
-This work uses data from the NASA/JAXA Global Precipitation Measurement (GPM) mission and builds upon the scientific contributions of researchers working on precipitation systems, satellite remote sensing, and unsupervised machine learning.
